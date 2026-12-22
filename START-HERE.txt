@@ -1,0 +1,39 @@
+SARODHA - flower shop website
+=============================
+
+To run it on your computer
+--------------------------
+1. Install Node.js, version 22 or newer: https://nodejs.org
+2. Windows: double-click  run.bat
+   Mac or Linux: open a terminal in this folder and type  sh run.sh
+3. The first run downloads the packages and takes a few minutes.
+   Then the site opens at http://localhost:3000
+
+What you will see
+-----------------
+The site runs straight away with eight sample bouquets. No database or
+payment account is needed to look around: the home page story, the shop,
+the cart and the product pages all work.
+
+The cart offers two ways to order: WhatsApp, and paying online.
+
+WhatsApp works once the real number is in  src/lib/site-config.ts  (the
+phone, WhatsApp number, email and address there are placeholders for now).
+
+Paying online, sign-in and the admin area need a database and a payment
+account. To connect them, copy  .env.example  to  .env.local , fill in the
+values, and follow README.md. Until then the cart says online payment is not
+connected.
+
+To keep only one way of ordering, change ORDER_MODE in that same file.
+
+Where to read more
+------------------
+README.md                 setup and deployment
+docs/site-reference.md    what the site is and why it is built this way
+docs/system-design.md     the database, payments and security design
+
+Not included in this copy
+-------------------------
+Passwords and keys (.env.local), the installed packages (node_modules) and
+the build output (.next). The run script recreates the last two.
