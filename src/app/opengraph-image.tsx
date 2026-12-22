@@ -19,65 +19,73 @@ export default async function Image() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: '#0a0a0a',
-          backgroundImage: 'radial-gradient(circle at 25% 25%, rgba(217, 103, 154, 0.15) 0%, transparent 50%), radial-gradient(circle at 75% 75%, rgba(217, 103, 154, 0.1) 0%, transparent 50%)',
+          background: 'linear-gradient(135deg, #ee7fb8 0%, #d9679a 50%, #c94681 100%)',
         }}
       >
-        {/* Sarodha Logo SVG */}
-        <svg
-          viewBox="-420 -350 840 510"
-          width="280"
-          height="330"
+        {/* Decorative lotus outline */}
+        <div
           style={{
-            marginBottom: '30px',
-            filter: 'drop-shadow(0 20px 40px rgba(217, 103, 154, 0.3))',
+            position: 'absolute',
+            top: '80px',
+            width: '300px',
+            height: '300px',
+            borderRadius: '50%',
+            border: '3px solid rgba(255, 255, 255, 0.3)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
         >
-          {/* Lotus petals */}
-          <g fill="#d9679a">
-            <path d="M0 -330 C-50 -250 -92 -170 -84 -105 C-78 -62 -52 -44 -18 -38 C-46 -54 -63 -74 -65 -110 C-68 -172 -34 -250 0 -330Z"/>
-            <path d="M-131 -338 C-180 -262 -186 -150 -96 -70 C-148 -152 -148 -246 -124 -318 C-100 -300 -74 -282 -50 -258 C-66 -292 -98 -320 -131 -338Z"/>
-            <path d="M-294 -262 C-292 -150 -184 -30 -18 -8 C-166 -52 -254 -150 -270 -238 C-240 -234 -200 -226 -166 -212 C-200 -236 -250 -254 -294 -262Z"/>
-            <path d="M-403 -35 C-328 -8 -288 42 -200 60 C-122 74 -62 42 -14 14 C-72 32 -132 44 -196 36 C-260 26 -300 -8 -354 -30 C-318 -50 -280 -60 -232 -62 C-290 -78 -350 -66 -403 -35Z"/>
-            <path d="M0 -330 C50 -250 92 -170 84 -105 C78 -62 52 -44 18 -38 C46 -54 63 -74 65 -110 C68 -172 34 -250 0 -330Z"/>
-            <path d="M131 -338 C180 -262 186 -150 96 -70 C148 -152 148 -246 124 -318 C100 -300 74 -282 50 -258 C66 -292 98 -320 131 -338Z"/>
-            <path d="M294 -262 C292 -150 184 -30 18 -8 C166 -52 254 -150 270 -238 C240 -234 200 -226 166 -212 C200 -236 250 -254 294 -262Z"/>
-            <path d="M403 -35 C328 -8 288 42 200 60 C122 74 62 42 14 14 C72 32 132 44 196 36 C260 26 300 -8 354 -30 C318 -50 280 -60 232 -62 C290 -78 350 -66 403 -35Z"/>
+          <div
+            style={{
+              width: '240px',
+              height: '240px',
+              borderRadius: '50%',
+              border: '2px solid rgba(255, 255, 255, 0.2)',
+            }}
+          />
+        </div>
+
+        {/* Lotus icon simplified */}
+        <svg
+          viewBox="0 0 200 200"
+          width="220"
+          height="220"
+          style={{
+            marginBottom: '20px',
+            filter: 'drop-shadow(0 10px 30px rgba(0, 0, 0, 0.2))',
+          }}
+        >
+          {/* Lotus outline petals */}
+          <g transform="translate(100, 70)" stroke="#ffffff" stroke-width="4" fill="rgba(255,255,255,0.15)" stroke-linecap="round">
+            <path d="M 0,-30 Q -6,-16 -4,-2 Q -2,4 0,6 Q 2,4 4,-2 Q 6,-16 0,-30 Z"/>
+            <path d="M -6,-28 Q -16,-22 -22,-11 Q -24,0 -18,8"/>
+            <path d="M -20,-21 Q -32,-18 -40,-6 Q -44,4 -38,14"/>
+            <path d="M -34,-11 Q -48,-8 -58,4 Q -62,14 -56,22"/>
+            <path d="M 6,-28 Q 16,-22 22,-11 Q 24,0 18,8"/>
+            <path d="M 20,-21 Q 32,-18 40,-6 Q 44,4 38,14"/>
+            <path d="M 34,-11 Q 48,-8 58,4 Q 62,14 56,22"/>
           </g>
-          {/* Veena */}
-          <g fill="#5a130e">
-            <circle cy="-133" r="36"/>
-            <circle cy="-133" r="28" fill="none" stroke="#d9679a" stroke-width="2" opacity="0.7"/>
-            <path d="M-7 -232 q7 -9 14 0 L9 24 H-9Z"/>
-            <path d="M-2.5 -222 V14 M2.5 -222 V14" stroke="#d9679a" stroke-width="1.2" opacity="0.6" fill="none"/>
-            <rect x="6" y="-214.5" width="16" height="5" rx="2"/>
-            <circle cx="24" cy="-212" r="5.5"/>
-            <rect x="-22" y="-200.5" width="16" height="5" rx="2"/>
-            <circle cx="-24" cy="-198" r="5.5"/>
-            <rect x="6" y="-187.5" width="16" height="5" rx="2"/>
-            <circle cx="24" cy="-185" r="5.5"/>
-            <rect x="-22" y="-172.5" width="16" height="5" rx="2"/>
-            <circle cx="-24" cy="-170" r="5.5"/>
-            <rect x="-22" y="-98.5" width="16" height="5" rx="2"/>
-            <circle cx="-24" cy="-96" r="5.5"/>
-            <rect x="-22" y="-76.5" width="16" height="5" rx="2"/>
-            <circle cx="-24" cy="-74" r="5.5"/>
-            <path d="M-11 6 C-16 32 -57 42 -57 92 A57 57 0 0 0 57 92 C57 42 16 32 11 6Z"/>
-            <path d="M-8 16 C-12 38 -49 50 -49 92 A49 49 0 0 0 49 92 C49 50 12 38 8 16" fill="none" stroke="#d9679a" stroke-width="2" opacity="0.7"/>
-            <circle cy="74" r="19" fill="#d9679a"/>
-            <rect x="-16" y="113" width="32" height="6" rx="2" fill="#d9679a"/>
+          
+          {/* Veena simplified */}
+          <g transform="translate(100, 100)">
+            <circle cy="-12" r="11" fill="#ffffff" opacity="0.9"/>
+            <rect x="-3" y="-24" width="6" height="56" rx="3" fill="#ffffff" opacity="0.9"/>
+            <ellipse cy="36" rx="20" ry="23" fill="#ffffff" opacity="0.9"/>
+            <circle cy="34" r="7" fill="rgba(201, 70, 129, 0.8)"/>
           </g>
         </svg>
 
         {/* Brand name */}
         <div
           style={{
-            fontSize: '86px',
+            fontSize: '82px',
             fontWeight: 'bold',
             color: '#ffffff',
-            letterSpacing: '-0.02em',
-            marginBottom: '16px',
+            letterSpacing: '-0.01em',
+            marginBottom: '12px',
             fontFamily: 'serif',
+            textShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
           }}
         >
           Sarodha
@@ -86,12 +94,13 @@ export default async function Image() {
         {/* Tagline */}
         <div
           style={{
-            fontSize: '32px',
-            color: '#ffb3d9',
+            fontSize: '30px',
+            color: 'rgba(255, 255, 255, 0.95)',
             textAlign: 'center',
             maxWidth: '900px',
             lineHeight: '1.4',
             fontFamily: 'sans-serif',
+            textShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
           }}
         >
           Hand-tied bouquets, same-day delivery in Bengaluru
@@ -101,7 +110,7 @@ export default async function Image() {
         <div
           style={{
             position: 'absolute',
-            bottom: '50px',
+            bottom: '45px',
             display: 'flex',
             gap: '24px',
             alignItems: 'center',
@@ -109,8 +118,8 @@ export default async function Image() {
         >
           <div
             style={{
-              fontSize: '22px',
-              color: '#888',
+              fontSize: '20px',
+              color: 'rgba(255, 255, 255, 0.9)',
               fontFamily: 'sans-serif',
             }}
           >
@@ -118,16 +127,16 @@ export default async function Image() {
           </div>
           <div
             style={{
-              fontSize: '22px',
-              color: '#666',
+              fontSize: '20px',
+              color: 'rgba(255, 255, 255, 0.5)',
             }}
           >
             •
           </div>
           <div
             style={{
-              fontSize: '22px',
-              color: '#888',
+              fontSize: '20px',
+              color: 'rgba(255, 255, 255, 0.9)',
               fontFamily: 'sans-serif',
             }}
           >
@@ -135,16 +144,16 @@ export default async function Image() {
           </div>
           <div
             style={{
-              fontSize: '22px',
-              color: '#666',
+              fontSize: '20px',
+              color: 'rgba(255, 255, 255, 0.5)',
             }}
           >
             •
           </div>
           <div
             style={{
-              fontSize: '22px',
-              color: '#888',
+              fontSize: '20px',
+              color: 'rgba(255, 255, 255, 0.9)',
               fontFamily: 'sans-serif',
             }}
           >

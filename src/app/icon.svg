@@ -1,41 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background - pink gradient matching the brand -->
   <defs>
     <radialGradient id="bg" cx="50%" cy="50%">
-      <stop offset="0%" style="stop-color:#1a1a1a;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#0a0a0a;stop-opacity:1" />
+      <stop offset="0%" style="stop-color:#ee7fb8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d9679a;stop-opacity:1" />
     </radialGradient>
   </defs>
   
-  <!-- Background -->
-  <rect width="48" height="48" fill="url(#bg)" rx="8"/>
+  <rect width="512" height="512" fill="url(#bg)" rx="80"/>
   
-  <!-- Simplified Sarodha mark - centered and sized for favicon -->
-  <g transform="translate(24, 26) scale(0.055)">
-    <!-- Lotus petals - simplified for small size -->
-    <g fill="#d9679a">
-      <!-- Left petals -->
-      <path d="M0 -330 C-50 -250 -92 -170 -84 -105 C-78 -62 -52 -44 -18 -38 C-46 -54 -63 -74 -65 -110 C-68 -172 -34 -250 0 -330Z"/>
-      <path d="M-131 -338 C-180 -262 -186 -150 -96 -70 C-148 -152 -148 -246 -124 -318 C-100 -300 -74 -282 -50 -258 C-66 -292 -98 -320 -131 -338Z"/>
-      <path d="M-294 -262 C-292 -150 -184 -30 -18 -8 C-166 -52 -254 -150 -270 -238 C-240 -234 -200 -226 -166 -212 C-200 -236 -250 -254 -294 -262Z"/>
-      
-      <!-- Right petals -->
-      <path d="M0 -330 C50 -250 92 -170 84 -105 C78 -62 52 -44 18 -38 C46 -54 63 -74 65 -110 C68 -172 34 -250 0 -330Z"/>
-      <path d="M131 -338 C180 -262 186 -150 96 -70 C148 -152 148 -246 124 -318 C100 -300 74 -282 50 -258 C66 -292 98 -320 131 -338Z"/>
-      <path d="M294 -262 C292 -150 184 -30 18 -8 C166 -52 254 -150 270 -238 C240 -234 200 -226 166 -212 C200 -236 250 -254 294 -262Z"/>
-    </g>
+  <!-- Lotus petals - simplified modern outline style -->
+  <g transform="translate(256, 180)" stroke="#c94681" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Center top petal -->
+    <path d="M 0,-80 Q -15,-40 -10,-5 Q -5,10 0,15 Q 5,10 10,-5 Q 15,-40 0,-80 Z" fill="#f5a3c7" stroke="#c94681" stroke-width="10"/>
     
-    <!-- Veena - simplified -->
-    <g fill="#5a130e">
-      <!-- Upper gourd -->
-      <circle cy="-133" r="36"/>
-      <circle cy="-133" r="28" fill="none" stroke="#d9679a" stroke-width="3" opacity="0.7"/>
-      
-      <!-- Neck -->
-      <path d="M-7 -232 q7 -9 14 0 L9 24 H-9Z"/>
-      
-      <!-- Body -->
-      <path d="M-11 6 C-16 32 -57 42 -57 92 A57 57 0 0 0 57 92 C57 42 16 32 11 6Z"/>
-      <circle cy="74" r="19" fill="#d9679a"/>
-    </g>
+    <!-- Left petals -->
+    <path d="M -15,-75 Q -40,-60 -55,-30 Q -60,0 -45,20" stroke-width="11"/>
+    <path d="M -50,-55 Q -80,-45 -100,-15 Q -110,10 -95,35" stroke-width="10"/>
+    <path d="M -85,-30 Q -120,-20 -145,10 Q -155,35 -140,55" stroke-width="9"/>
+    
+    <!-- Right petals (mirrored) -->
+    <path d="M 15,-75 Q 40,-60 55,-30 Q 60,0 45,20" stroke-width="11"/>
+    <path d="M 50,-55 Q 80,-45 100,-15 Q 110,10 95,35" stroke-width="10"/>
+    <path d="M 85,-30 Q 120,-20 145,10 Q 155,35 140,55" stroke-width="9"/>
+    
+    <!-- Bottom side petals -->
+    <path d="M -40,15 Q -60,25 -75,45 Q -80,60 -65,70" stroke-width="9"/>
+    <path d="M 40,15 Q 60,25 75,45 Q 80,60 65,70" stroke-width="9"/>
+  </g>
+  
+  <!-- Veena (simplified modern style) -->
+  <g transform="translate(256, 256)">
+    <!-- Upper gourd -->
+    <circle cy="-30" r="28" fill="#6b2d2a" stroke="#f5a3c7" stroke-width="3"/>
+    <circle cy="-30" r="20" fill="none" stroke="#ee7fb8" stroke-width="2.5" opacity="0.8"/>
+    
+    <!-- Neck -->
+    <rect x="-8" y="-60" width="16" height="140" rx="8" fill="#6b2d2a"/>
+    <line x1="-3" y1="-55" x2="-3" y2="70" stroke="#ee7fb8" stroke-width="1.8" opacity="0.6"/>
+    <line x1="3" y1="-55" x2="3" y2="70" stroke="#ee7fb8" stroke-width="1.8" opacity="0.6"/>
+    
+    <!-- Pegs (simplified) -->
+    <circle cx="-22" cy="-45" r="6" fill="#6b2d2a"/>
+    <circle cx="22" cy="-35" r="6" fill="#6b2d2a"/>
+    <circle cx="-22" cy="5" r="6" fill="#6b2d2a"/>
+    
+    <!-- Body (rounded gourd shape) -->
+    <ellipse cy="95" rx="50" ry="58" fill="#6b2d2a"/>
+    <ellipse cy="95" rx="42" ry="48" fill="none" stroke="#ee7fb8" stroke-width="3" opacity="0.7"/>
+    
+    <!-- Sound hole -->
+    <circle cy="88" r="16" fill="#c94681"/>
+    
+    <!-- Bridge -->
+    <rect x="-24" y="135" width="48" height="8" rx="3" fill="#ee7fb8"/>
   </g>
 </svg>

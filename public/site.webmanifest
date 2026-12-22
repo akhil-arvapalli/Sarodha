@@ -1,0 +1,17 @@
+{
+  "name": "Sarodha - Hand-tied Bouquets",
+  "short_name": "Sarodha",
+  "description": "Hand-tied bouquets with same-day delivery in Bengaluru",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ee7fb8",
+  "theme_color": "#d9679a",
+  "icons": [
+    {
+      "src": "/icon",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

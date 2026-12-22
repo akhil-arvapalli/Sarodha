@@ -62,9 +62,14 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
   },
   icons: {
-    icon: "/icon",
-    apple: "/apple-icon",
+    icon: [
+      { url: '/icon?v=2', type: 'image/svg+xml' },
+    ],
+    apple: [
+      { url: '/apple-icon?v=2', type: 'image/svg+xml' },
+    ],
   },
+  manifest: '/site.webmanifest',
 };
 
 export const viewport: Viewport = {
