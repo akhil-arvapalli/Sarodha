@@ -44,6 +44,26 @@ export const metadata: Metadata = {
       "Hand-tied bouquets with live stock and same-day delivery across Bengaluru.",
     siteName: "Sarodha",
     type: "website",
+    url: "https://sarodha.vercel.app",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Sarodha — Hand-tied bouquets, same-day delivery in Bengaluru",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sarodha — Hand-tied bouquets, same-day delivery in Bengaluru",
+    description:
+      "Hand-tied bouquets with live stock and same-day delivery across Bengaluru.",
+    images: ["/opengraph-image"],
+  },
+  icons: {
+    icon: "/icon",
+    apple: "/apple-icon",
   },
 };
 

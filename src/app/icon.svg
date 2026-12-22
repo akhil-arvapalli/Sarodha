@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Clean dark background -->
+  <rect width="100" height="100" fill="#0a0a0a"/>
+  
+  <!-- Lotus flower - centered and elegant -->
+  <defs>
+    <radialGradient id="petal" cx="50%" cy="30%">
+      <stop offset="0%" style="stop-color:#ffd6e8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff8fb8;stop-opacity:1" />
+    </radialGradient>
+    <radialGradient id="center" cx="50%" cy="50%">
+      <stop offset="0%" style="stop-color:#ffe680;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffd054;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Outer petal layer - 8 petals -->
+  <ellipse cx="50" cy="60" rx="10" ry="22" fill="url(#petal)" opacity="0.9" transform="rotate(0 50 60)"/>
+  <ellipse cx="50" cy="60" rx="10" ry="22" fill="url(#petal)" opacity="0.9" transform="rotate(45 50 60)"/>
+  <ellipse cx="50" cy="60" rx="10" ry="22" fill="url(#petal)" opacity="0.9" transform="rotate(90 50 60)"/>
+  <ellipse cx="50" cy="60" rx="10" ry="22" fill="url(#petal)" opacity="0.9" transform="rotate(135 50 60)"/>
+  <ellipse cx="50" cy="60" rx="10" ry="22" fill="url(#petal)" opacity="0.9" transform="rotate(180 50 60)"/>
+  <ellipse cx="50" cy="60" rx="10" ry="22" fill="url(#petal)" opacity="0.9" transform="rotate(225 50 60)"/>
+  <ellipse cx="50" cy="60" rx="10" ry="22" fill="url(#petal)" opacity="0.9" transform="rotate(270 50 60)"/>
+  <ellipse cx="50" cy="60" rx="10" ry="22" fill="url(#petal)" opacity="0.9" transform="rotate(315 50 60)"/>
+  
+  <!-- Middle petal layer -->
+  <ellipse cx="50" cy="58" rx="8" ry="16" fill="#ffcce6" transform="rotate(22.5 50 58)"/>
+  <ellipse cx="50" cy="58" rx="8" ry="16" fill="#ffcce6" transform="rotate(67.5 50 58)"/>
+  <ellipse cx="50" cy="58" rx="8" ry="16" fill="#ffcce6" transform="rotate(112.5 50 58)"/>
+  <ellipse cx="50" cy="58" rx="8" ry="16" fill="#ffcce6" transform="rotate(157.5 50 58)"/>
+  <ellipse cx="50" cy="58" rx="8" ry="16" fill="#ffcce6" transform="rotate(202.5 50 58)"/>
+  <ellipse cx="50" cy="58" rx="8" ry="16" fill="#ffcce6" transform="rotate(247.5 50 58)"/>
+  <ellipse cx="50" cy="58" rx="8" ry="16" fill="#ffcce6" transform="rotate(292.5 50 58)"/>
+  <ellipse cx="50" cy="58" rx="8" ry="16" fill="#ffcce6" transform="rotate(337.5 50 58)"/>
+  
+  <!-- Center circle -->
+  <circle cx="50" cy="57" r="7" fill="url(#center)"/>
+  
+  <!-- Stamens detail -->
+  <circle cx="50" cy="57" r="2.5" fill="#8b7355" opacity="0.6"/>
+</svg>
