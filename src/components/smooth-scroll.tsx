@@ -13,6 +13,12 @@ export function scrollToY(y: number, duration = 1.4) {
   else window.scrollTo({ top: y });
 }
 
+/** Jump instantly to a y position (used while dragging the scrollbar thumb). */
+export function scrollToYImmediate(y: number) {
+  if (instance) instance.scrollTo(y, { immediate: true });
+  else window.scrollTo({ top: y, behavior: "auto" });
+}
+
 /**
  * Lenis smooth scrolling wired into GSAP ScrollTrigger.
  * Skipped entirely when the visitor prefers reduced motion.
