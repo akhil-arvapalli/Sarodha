@@ -515,18 +515,18 @@ export function InventoryConsole() {
               <h1 className="font-display truncate text-[1.45rem] leading-none text-ink sm:text-[1.75rem]">
                 Sarodha Bench
               </h1>
-              <span
-                className={`hidden items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold sm:inline-flex ${
-                  enforceStoreIp
-                    ? ipMatched
+              {enforceStoreIp && (
+                <span
+                  className={`hidden items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold sm:inline-flex ${
+                    ipMatched
                       ? "border-ok/40 bg-ok-soft text-ok"
                       : "border-marigold-deep/40 bg-marigold-soft text-ink"
-                    : "border-line-strong bg-surface-2 text-ink-2"
-                }`}
-              >
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-                {enforceStoreIp ? (ipMatched ? "Store IP ok" : "Remote allow") : "Demo mode"}
-              </span>
+                  }`}
+                >
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+                  {ipMatched ? "Store IP ok" : "Remote allow"}
+                </span>
+              )}
             </div>
             <p className="mt-0.5 truncate text-[12px] text-ink-3">
               Signed in as <strong className="text-ink-2">{user.email}</strong>
