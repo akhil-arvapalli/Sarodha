@@ -73,20 +73,75 @@ function Shopfront({ x, w, sign, signFill, glass = "#bfe3ee" }: { x: number; w: 
   );
 }
 
-/** A Bengaluru auto: green below, yellow above. Origin: ground under the middle. */
+/** A classic Bengaluru auto: green lower tub, rounded yellow canopy, open side. Origin: ground under the middle. */
 function Auto({ x, y }: { x: number; y: number }) {
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <path d="M-92 -24 v-56 q0 -62 70 -62 h70 q40 0 52 62 l10 56Z" fill="#2f8a4f" />
-      <path d="M-92 -80 q0 -62 70 -62 h70 q30 0 44 34 h-184Z" fill={C.marigold} />
-      <path d="M-70 -100 h72 v46 h-72Z" fill="#bfe3ee" />
-      <path d="M22 -100 h50 l14 46 h-64Z" fill="#bfe3ee" />
-      <rect x="-96" y="-40" width="210" height="18" rx="6" fill="#1f6b3a" />
-      <circle cx="-56" cy="-14" r="20" fill={C.ink} />
-      <circle cx="-56" cy="-14" r="8" fill="#8fa3ad" />
-      <circle cx="70" cy="-14" r="20" fill={C.ink} />
-      <circle cx="70" cy="-14" r="8" fill="#8fa3ad" />
-      <circle cx="108" cy="-56" r="7" fill={C.jasmine} />
+    <g transform={`translate(${x} ${y}) scale(1.1)`}>
+      {/* soft elliptical ground shadow matching the scooty */}
+      <ellipse cx="4" cy="3" rx="108" ry="8.5" fill={C.ink} opacity="0.24" />
+
+      {/* subtle rounded front mudguard over the front wheel */}
+      <path
+        d="M50 -20 q22 -28 46 -4 q-4 -10 -24 -12 q-14 -1 -22 16Z"
+        fill="#1f6b3a"
+      />
+
+      {/* green lower body: rounded rear engine bay + sloped front nose cowl */}
+      <path
+        d="M-92 -28 v-48 q0 -14 14 -16 l18 -2 h68 l24 -40 h14 l22 44 l22 14 q14 10 14 26 v22 h-196Z"
+        fill="#2f8a4f"
+      />
+
+      {/* open passenger bay cutout (dark cabin interior + subtle seat edge) */}
+      <path
+        d="M-76 -84 v-30 q0 -14 14 -14 h106 l14 44 h-134Z"
+        fill="#173824"
+      />
+      <rect x="-74" y="-88" width="44" height="10" rx="4" fill="#1f6b3a" />
+
+      {/* center grab pillar dividing passenger opening from driver side */}
+      <path d="M-2 -130 v48" stroke="#1f6b3a" strokeWidth="6" strokeLinecap="round" />
+
+      {/* sloped front windshield strip */}
+      <path
+        d="M52 -130 h16 l20 42 h-20Z"
+        fill="#2b3550"
+      />
+      <path
+        d="M60 -126 h5 l14 30 h-5Z"
+        fill="#bfe3ee"
+        opacity="0.55"
+      />
+
+      {/* rounded yellow canvas canopy roof */}
+      <path
+        d="M-94 -84 q2 -58 58 -58 h76 q32 0 46 22 l-26 2 h-120 q-18 0 -18 18 v16Z"
+        fill={C.marigold}
+      />
+      {/* soft canvas hood curve / rib accent */}
+      <path
+        d="M-70 -126 q40 -10 108 -6"
+        fill="none"
+        stroke={C.marigoldDeep}
+        strokeWidth="3"
+        strokeLinecap="round"
+        opacity="0.55"
+      />
+
+      {/* darker green side waist trim + bumper band */}
+      <rect x="-95" y="-40" width="204" height="14" rx="5" fill="#1f6b3a" />
+      <path d="M-86 -78 h146" stroke="#1f6b3a" strokeWidth="4" strokeLinecap="round" opacity="0.7" />
+
+      {/* headlamp on the sloped front cowl + tiny tail light */}
+      <circle cx="104" cy="-58" r="8" fill={C.marigold} />
+      <circle cx="105" cy="-58" r="5.2" fill={C.jasmine} />
+      <rect x="-95" y="-66" width="6" height="14" rx="3" fill={C.roseDeep} />
+
+      {/* foreground wheel hubs kept crisp on top of body bottom edge */}
+      <circle cx="-54" cy="-18" r="19" fill={C.ink} />
+      <circle cx="-54" cy="-18" r="7.5" fill="#8fa3ad" />
+      <circle cx="72" cy="-18" r="19" fill={C.ink} />
+      <circle cx="72" cy="-18" r="7.5" fill="#8fa3ad" />
     </g>
   );
 }

@@ -141,8 +141,7 @@ export function buildStory(
     .to(bqIn, { scale: 0.8, duration: 5.4, ease: "sine.inOut" }, 50)
     .to(cam, { x: ride.x, lead: 40, duration: 5.6, ease: "power1.inOut" }, 50)
     .set(one("#st-bq-crate"), { autoAlpha: 1 }, 55.4)
-    .set(bq, { autoAlpha: 0 }, 55.4)
-    .to(one("#st-scooter"), { y: ROAD_Y + 7, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.out" }, 55.4);
+    .set(bq, { autoAlpha: 0 }, 55.4);
 
   // ---------- the ride ----------
   const startX = ride.x;
@@ -156,17 +155,15 @@ export function buildStory(
       duration: 27.5,
       ease: "power1.inOut",
       onUpdate: () => {
-        gsap.set(scooter, { x: ride.x });
+        // Keep the vehicle strictly on the starting road baseline (no Y drift or svgOrigin swing).
+        gsap.set(scooter, { x: ride.x, y: ROAD_Y });
         gsap.set(wheels, { rotation: ((ride.x - startX) / WHEEL_CIRC) * 360, transformOrigin: "50% 50%" });
         cam.x = ride.x;
         cam.lead = 40 + ((ride.x - startX) / (endX - startX)) * 100;
       },
     },
     56.5,
-  )
-    .to(scooter, { rotation: -1.8, svgOrigin: "0 -40", duration: 3, ease: "power2.out" }, 56.8)
-    .to(scooter, { rotation: 0, svgOrigin: "0 -40", duration: 3.5, ease: "power2.inOut" }, 80.5)
-    .to(scooter, { y: ROAD_Y - 5, duration: 0.9, yoyo: true, repeat: 27, ease: "sine.inOut" }, 57.5);
+  );
 
   // ---------- the door ----------
   const customer = one("#st-customer");
