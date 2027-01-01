@@ -6,7 +6,7 @@ import { Check, Plus } from "lucide-react";
 import { flyToCart } from "@/lib/fly-to-cart";
 import { formatINR } from "@/lib/format";
 import type { Product } from "@/lib/types";
-import { bouquetFlower } from "@/lib/flower-kind";
+import { resolveProductFlower } from "@/lib/flower-kind";
 import { useCart } from "@/components/cart-provider";
 import { useToast } from "@/components/toast-provider";
 import { ProductMedia } from "@/components/product-media";
@@ -28,8 +28,8 @@ export function ProductCard({
   const { toast } = useToast();
   const [adding, setAdding] = useState(false);
   const card = useRef<HTMLElement>(null);
-  // the cursor blooms into this bouquet's flower while it is over the card
-  const flower = bouquetFlower(product.name);
+  // Prefer explicit D1 animation_key so renaming or re-rendering never breaks the cursor bloom
+  const flower = resolveProductFlower(product);
   const out = product.stock <= 0;
   const low = !out && product.stock <= 5;
   const hasDiscount =
@@ -56,6 +56,7 @@ export function ProductCard({
       ref={card}
       data-flower={flower.kind}
       data-flower-color={flower.color}
+      data-animation-key={flower.animationKey}
       className="group relative"
       onPointerEnter={(e) => {
         if (note !== undefined && e.pointerType === "mouse") pluck(note % 10, 0.45);

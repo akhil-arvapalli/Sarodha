@@ -7,6 +7,9 @@ export type Category = {
 export type Product = {
   id: string;
   category_id: string | null;
+  sku?: string;
+  slug?: string;
+  animation_key?: string | null;
   name: string;
   description: string;
   price: number;

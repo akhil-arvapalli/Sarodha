@@ -49,6 +49,11 @@ next-env.d.ts
 # claude code local settings
 .claude/
 
-
+# cloudflare / local secrets & seeds
+.dev.vars
+.dev.vars.*
+.wrangler/
+*.local.sql
+scripts/seed*.sql
 
 .vercel

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
-import type { FlowerKind } from "@/lib/flower-kind";
+import { flowerFromKey, type FlowerKind } from "@/lib/flower-kind";
 import { storyBloom } from "@/lib/story-bloom";
 
 /**
@@ -269,16 +269,17 @@ export function FlowerCursor() {
       if (inField) setShown(false);
       setStory(!!under.closest("[data-stage]"));
 
-      const flower = under.closest("[data-flower]");
+      const flower = under.closest("[data-flower], [data-animation-key]");
       const hit = flower ?? under.closest(CLICKABLE);
       if (hit === over) return;
       over = hit;
       if (!hit) return setTarget(null);
 
-      const named = flower?.getAttribute("data-flower") as Kind | null;
+      const resolved = flowerFromKey(flower?.getAttribute("data-animation-key"));
+      const named = (flower?.getAttribute("data-flower") as Kind | null) ?? resolved?.kind ?? null;
       setTarget({
         kind: named && KINDS.includes(named) ? named : "bloom",
-        color: flower?.getAttribute("data-flower-color") ?? ACCENT,
+        color: flower?.getAttribute("data-flower-color") ?? resolved?.color ?? ACCENT,
         n: ++n,
       });
     };

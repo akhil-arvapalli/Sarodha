@@ -6,7 +6,7 @@ import { Check } from "lucide-react";
 import { formatINR } from "@/lib/format";
 import { flyToCart } from "@/lib/fly-to-cart";
 import type { Product } from "@/lib/types";
-import { bouquetFlower } from "@/lib/flower-kind";
+import { resolveProductFlower } from "@/lib/flower-kind";
 import { useCart } from "@/components/cart-provider";
 import { useToast } from "@/components/toast-provider";
 import { ProductMedia } from "@/components/product-media";
@@ -22,8 +22,8 @@ export function ProductFeature({ product }: { product: Product }) {
   const { toast } = useToast();
   const [adding, setAdding] = useState(false);
   const card = useRef<HTMLElement>(null);
-  // the cursor blooms into this bouquet's flower while it is over the card
-  const flower = bouquetFlower(product.name);
+  // Prefer explicit D1 animation_key so renaming or re-rendering never breaks the cursor bloom
+  const flower = resolveProductFlower(product);
   const low = product.stock > 0 && product.stock <= 5;
   const hasDiscount = !!product.compare_price && product.compare_price > product.price;
   const href = `/product/${product.id}` as const;
@@ -45,6 +45,7 @@ export function ProductFeature({ product }: { product: Product }) {
       ref={card}
       data-flower={flower.kind}
       data-flower-color={flower.color}
+      data-animation-key={flower.animationKey}
       className="group flex h-full flex-col overflow-hidden rounded-[32px] border-[1.5px] border-ink bg-jasmine shadow-[0_6px_0_0_var(--color-ink)]"
     >
       <Link

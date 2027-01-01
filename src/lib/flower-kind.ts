@@ -69,3 +69,58 @@ export function flowerFor(name: string): Flower | null {
 export function bouquetFlower(name: string): Flower {
   return flowerFor(name) ?? { kind: "rose", color: DEFAULT_COLOR.rose };
 }
+
+/** Curated animation_key presets stored in D1 and shared across storefront & /inventory. */
+export const ANIMATION_KEY_PRESETS: Array<{ key: string; label: string; flower: Flower }> = [
+  { key: "rose-red", label: "Red Rose", flower: { kind: "rose", color: "#d42a41" } },
+  { key: "rose-pink", label: "Pink Rose", flower: { kind: "rose", color: "#f58aa8" } },
+  { key: "rose-yellow", label: "Yellow Rose", flower: { kind: "rose", color: "#f9cf3a" } },
+  { key: "tulip-pink", label: "Pink Tulip", flower: { kind: "tulip", color: "#f58aa8" } },
+  { key: "tulip-white", label: "White Tulip", flower: { kind: "tulip", color: "#fff8ec" } },
+  { key: "daisy-orange", label: "Orange Daisy", flower: { kind: "daisy", color: "#f7861d" } },
+  { key: "marigold-orange", label: "Marigold", flower: { kind: "marigold", color: "#f6b233" } },
+  { key: "bouquet-orange", label: "Mixed Bouquet (Orange)", flower: { kind: "bouquet", color: "#f7861d" } },
+  { key: "bouquet-rose", label: "Mixed Bouquet (Rose)", flower: { kind: "bouquet", color: "#e03a63" } },
+];
+
+const VALID_KINDS: ReadonlySet<FlowerKind> = new Set<FlowerKind>([
+  "rose",
+  "tulip",
+  "daisy",
+  "marigold",
+  "bouquet",
+]);
+
+/** Resolve a D1 `animation_key` (e.g. "rose-red" or "tulip") to a cursor flower. */
+export function flowerFromKey(key?: string | null): Flower | null {
+  if (!key) return null;
+  const normalized = key.trim().toLowerCase();
+  const preset = ANIMATION_KEY_PRESETS.find((p) => p.key === normalized);
+  if (preset) return preset.flower;
+
+  const [rawKind, rawColor] = normalized.split("-");
+  if (!rawKind || !VALID_KINDS.has(rawKind as FlowerKind)) return null;
+  const kind = rawKind as FlowerKind;
+  if (rawColor) {
+    const colorHit = COLOUR_WORDS.find(([re]) => re.test(rawColor));
+    if (colorHit) return { kind, color: colorHit[1].hex };
+  }
+  return { kind, color: DEFAULT_COLOR[kind] };
+}
+
+/** Prefer explicit D1 `animation_key`, falling back to product name matching. */
+export function resolveProductFlower(product: {
+  name: string;
+  animation_key?: string | null;
+}): Flower & { animationKey: string } {
+  const fromKey = flowerFromKey(product.animation_key);
+  if (fromKey && product.animation_key) {
+    return { ...fromKey, animationKey: product.animation_key.trim().toLowerCase() };
+  }
+  const fallback = bouquetFlower(product.name);
+  const colour = colourOf(product.name)?.id;
+  return {
+    ...fallback,
+    animationKey: colour ? `${fallback.kind}-${colour}` : fallback.kind,
+  };
+}

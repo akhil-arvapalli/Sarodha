@@ -139,7 +139,7 @@ test("story bloom is clamped to 0..1 and only reports real changes", () => {
 
 // ---------------- shop colours ----------------
 {
-  const { colourOf } = await import("../src/lib/flower-kind.ts");
+  const { colourOf, flowerFromKey, resolveProductFlower } = await import("../src/lib/flower-kind.ts");
 
   test("a bouquet's colour is the first colour word in its name", () => {
     assert.equal(colourOf("Deep Red Rose Hand-tie")?.id, "red");
@@ -147,5 +147,19 @@ test("story bloom is clamped to 0..1 and only reports real changes", () => {
     assert.equal(colourOf("Sunrise Mixed Bouquet")?.id, "orange");
     assert.equal(colourOf("White Tulip Wrap")?.label, "White");
     assert.equal(colourOf("Garden Rose Bundle"), null);
+  });
+
+  test("animation_key resolves deterministically with name fallback", () => {
+    assert.deepEqual(flowerFromKey("tulip-white"), { kind: "tulip", color: "#fff8ec" });
+    assert.deepEqual(flowerFromKey("marigold"), { kind: "marigold", color: "#f6b233" });
+    assert.equal(flowerFromKey("unknown-key"), null);
+    assert.deepEqual(
+      resolveProductFlower({ name: "Renamed Bouquet", animation_key: "daisy-orange" }),
+      { kind: "daisy", color: "#f7861d", animationKey: "daisy-orange" },
+    );
+    assert.equal(
+      resolveProductFlower({ name: "Pink Tulip Bunch", animation_key: null }).animationKey,
+      "tulip-pink",
+    );
   });
 }

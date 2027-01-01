@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ACCENT, KINDS, Petals, type Kind } from "@/components/flower-cursor";
+import { flowerFromKey } from "@/lib/flower-kind";
 
 /**
  * The touch-screen counterpart of the flower cursor. A phone has no pointer
@@ -38,15 +39,17 @@ export function TapBloom() {
       if (e.timeStamp - s.t > 450 || moved > 12) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      const flower = e.target instanceof Element ? e.target.closest("[data-flower]") : null;
-      const named = flower?.getAttribute("data-flower") as Kind | null;
+      const flower =
+        e.target instanceof Element ? e.target.closest("[data-flower], [data-animation-key]") : null;
+      const resolved = flowerFromKey(flower?.getAttribute("data-animation-key"));
+      const named = (flower?.getAttribute("data-flower") as Kind | null) ?? resolved?.kind ?? null;
       const id = ++n;
       const bloom: Bloom = {
         id,
         x: e.clientX,
         y: e.clientY,
         kind: named && KINDS.includes(named) ? named : "bloom",
-        color: flower?.getAttribute("data-flower-color") ?? ACCENT,
+        color: flower?.getAttribute("data-flower-color") ?? resolved?.color ?? ACCENT,
       };
       // a few at most, so fast tapping cannot pile them up
       setBlooms((list) => [...list.slice(-3), bloom]);
