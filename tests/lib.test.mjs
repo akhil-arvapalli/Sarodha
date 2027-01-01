@@ -163,3 +163,53 @@ test("story bloom is clamped to 0..1 and only reports real changes", () => {
     );
   });
 }
+
+// ---------------- live worker catalogue merge ----------------
+{
+  const { mergeWorkerProducts } = await import("../src/lib/inventory-catalogue.ts");
+  const { PREVIEW_PRODUCTS } = await import("../src/lib/preview-catalogue.ts");
+
+  test("mergeWorkerProducts keeps live stock and animation_key while enriching local metadata", () => {
+    const merged = mergeWorkerProducts(
+      [
+        {
+          id: 4,
+          sku: "SAR-004",
+          name: "White Tulip Wrap",
+          slug: "white-tulip-wrap",
+          stock: 11,
+          animation_key: "tulip-white",
+        },
+        {
+          id: 8,
+          sku: "SAR-008",
+          name: "Garden Rose Bundle",
+          slug: "garden-rose-bundle",
+          stock: 0,
+          animation_key: "rose-pink",
+        },
+        {
+          id: 99,
+          sku: "SAR-099",
+          name: "Brand New Lotus",
+          slug: "brand-new-lotus",
+          stock: 7,
+          animation_key: "marigold",
+        },
+      ],
+      PREVIEW_PRODUCTS,
+    );
+
+    assert.equal(merged.length, 3);
+    assert.equal(merged[0].stock, 11);
+    assert.equal(merged[0].price, 89900);
+    assert.equal(merged[0].image_url, "/preview/white-tulips.jpg");
+    assert.equal(merged[0].animation_key, "tulip-white");
+    assert.equal(merged[1].stock, 0);
+    assert.equal(merged[1].sku, "SAR-008");
+    assert.equal(merged[2].id, "d1-99");
+    assert.equal(merged[2].stock, 7);
+    assert.equal(merged[2].animation_key, "marigold");
+    assert.equal(merged[2].image_url, "");
+  });
+}

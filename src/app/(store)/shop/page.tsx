@@ -2,7 +2,13 @@ import { ShopBench } from "@/components/shop/shop-bench";
 import { Awning } from "@/components/shop/awning";
 import { OccasionLine } from "@/components/shop/occasion-line";
 import { getProducts, getCategories } from "@/lib/data";
-import { withPreviewCategories, withPreviewProducts } from "@/lib/preview-catalogue";
+import { fetchWorkerProducts, mergeWorkerProducts } from "@/lib/inventory-catalogue";
+import {
+  PREVIEW_CATEGORIES,
+  PREVIEW_PRODUCTS,
+  withPreviewCategories,
+  withPreviewProducts,
+} from "@/lib/preview-catalogue";
 import { CutoffClock } from "@/components/home/cutoff-clock";
 import type { Metadata } from "next";
 
@@ -13,12 +19,21 @@ export const metadata: Metadata = {
 };
 
 export default async function ShopPage() {
-  const [rawProducts, rawCategories] = await Promise.all([
+  const [workerProducts, rawProducts, rawCategories] = await Promise.all([
+    fetchWorkerProducts(),
     getProducts(),
     getCategories(),
   ]);
-  const products = withPreviewProducts(rawProducts);
-  const categories = withPreviewCategories(rawCategories);
+
+  const usingWorker = workerProducts.length > 0;
+  const products = usingWorker
+    ? mergeWorkerProducts(workerProducts, [...rawProducts, ...PREVIEW_PRODUCTS])
+    : withPreviewProducts(rawProducts);
+  const categories = usingWorker
+    ? rawCategories.length > 0
+      ? rawCategories
+      : PREVIEW_CATEGORIES
+    : withPreviewCategories(rawCategories);
 
   return (
     <div>

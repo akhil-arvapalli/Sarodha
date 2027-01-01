@@ -33,9 +33,13 @@ const row = (
   image: string,
   is_bestseller: boolean,
   is_featured: boolean,
+  sku: string,
+  slug: string,
 ): Product => ({
   id: uuid(n),
   category_id,
+  sku,
+  slug,
   name,
   description,
   price,
@@ -48,14 +52,14 @@ const row = (
 });
 
 export const PREVIEW_PRODUCTS: Product[] = [
-  row(1, "Sunrise Mixed Bouquet", bouquets, "Orange and yellow roses with spray carnations, tied round and full.", 129900, 149900, 6, "flower-bouquet", true, true),
-  row(2, "Deep Red Rose Hand-tie", roses, "Twelve deep red roses with eucalyptus in a hand-folded wrap.", 74900, null, 8, "red-rose", true, true),
-  row(3, "Pink Tulip Bunch", bouquets, "Fifteen pink tulips, cut short so they open wide in a day.", 99900, 119900, 12, "pink-tulips", false, true),
-  row(4, "White Tulip Wrap", occasions, "Ten white tulips in plain kraft. Quiet, and it lasts the week.", 89900, null, 3, "white-tulips", false, true),
-  row(5, "Orange Gerbera Posy", bouquets, "Seven orange gerberas with fern.", 54900, null, 14, "orange-gerbera", false, false),
-  row(6, "Yellow Rose Dozen", roses, "A dozen yellow roses tied with waxed ribbon.", 84900, 99900, 9, "yellow-roses", false, false),
-  row(7, "Red and Yellow Roses", roses, "A dozen red and a dozen yellow, tied together.", 149900, 169900, 5, "red-yellow-roses", true, false),
-  row(8, "Garden Rose Bundle", occasions, "Loose garden roses by the armful, for filling your own vase.", 119900, null, 0, "roses-bundle", false, false),
+  row(1, "Sunrise Mixed Bouquet", bouquets, "Orange and yellow roses with spray carnations, tied round and full.", 129900, 149900, 6, "flower-bouquet", true, true, "SAR-001", "sunrise-mixed-bouquet"),
+  row(2, "Deep Red Rose Hand-tie", roses, "Twelve deep red roses with eucalyptus in a hand-folded wrap.", 74900, null, 8, "red-rose", true, true, "SAR-002", "deep-red-rose-hand-tie"),
+  row(3, "Pink Tulip Bunch", bouquets, "Fifteen pink tulips, cut short so they open wide in a day.", 99900, 119900, 12, "pink-tulips", false, true, "SAR-003", "pink-tulip-bunch"),
+  row(4, "White Tulip Wrap", occasions, "Ten white tulips in plain kraft. Quiet, and it lasts the week.", 89900, null, 3, "white-tulips", false, true, "SAR-004", "white-tulip-wrap"),
+  row(5, "Orange Gerbera Posy", bouquets, "Seven orange gerberas with fern.", 54900, null, 14, "orange-gerbera", false, false, "SAR-005", "orange-gerbera-posy"),
+  row(6, "Yellow Rose Dozen", roses, "A dozen yellow roses tied with waxed ribbon.", 84900, 99900, 9, "yellow-roses", false, false, "SAR-006", "yellow-rose-dozen"),
+  row(7, "Red and Yellow Roses", roses, "A dozen red and a dozen yellow, tied together.", 149900, 169900, 5, "red-yellow-roses", true, false, "SAR-007", "red-and-yellow-roses"),
+  row(8, "Garden Rose Bundle", occasions, "Loose garden roses by the armful, for filling your own vase.", 119900, null, 0, "roses-bundle", false, false, "SAR-008", "garden-rose-bundle"),
 ];
 
 // Development, or a build made with NEXT_PUBLIC_PREVIEW_CATALOGUE=1. The flag
