@@ -14,6 +14,7 @@ export interface InventoryProduct {
   slug: string;
   stock: number;
   animation_key: string;
+  image_url?: string | null;
   is_active: number;
   updated_at: string;
 }
@@ -141,6 +142,7 @@ export async function createInventoryProduct(input: {
   slug?: string;
   stock: number;
   animation_key: string;
+  image_url?: string | null;
   is_active: 0 | 1;
 }): Promise<InventoryProduct> {
   const data = await apiRequest<{ product: InventoryProduct }>("/api/inventory/products", {
@@ -157,6 +159,7 @@ export async function updateInventoryProduct(
     name: string;
     slug: string;
     animation_key: string;
+    image_url: string | null;
     is_active: 0 | 1;
   }>,
 ): Promise<InventoryProduct> {

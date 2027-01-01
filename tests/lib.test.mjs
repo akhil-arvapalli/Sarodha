@@ -211,5 +211,31 @@ test("story bloom is clamped to 0..1 and only reports real changes", () => {
     assert.equal(merged[2].stock, 7);
     assert.equal(merged[2].animation_key, "marigold");
     assert.equal(merged[2].image_url, "");
+
+    const overridden = mergeWorkerProducts(
+      [
+        {
+          id: 4,
+          sku: "SAR-004",
+          name: "White Tulip Wrap",
+          slug: "white-tulip-wrap",
+          stock: 11,
+          animation_key: "tulip-white",
+          image_url: "data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=",
+        },
+        {
+          id: 8,
+          sku: "SAR-008",
+          name: "Garden Rose Bundle",
+          slug: "garden-rose-bundle",
+          stock: 2,
+          animation_key: "rose-pink",
+          image_url: "",
+        },
+      ],
+      PREVIEW_PRODUCTS,
+    );
+    assert.match(overridden[0].image_url, /^data:image\/webp;base64,/);
+    assert.equal(overridden[1].image_url, "/preview/roses-bundle.jpg");
   });
 }

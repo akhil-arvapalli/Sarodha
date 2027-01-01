@@ -9,8 +9,9 @@ import Image from "next/image";
  * are served as-is; everything else still goes through the optimizer.
  */
 
-function isLocalOrigin(src: string): boolean {
+function shouldBypassOptimizer(src: string): boolean {
   return (
+    src.startsWith("data:") ||
     src.startsWith("http://localhost") ||
     src.startsWith("http://127.0.0.1") ||
     src.startsWith("https://localhost") ||
@@ -37,7 +38,7 @@ export function ProductImage({
   width?: number;
   height?: number;
 }) {
-  const local = isLocalOrigin(src);
+  const unoptimized = shouldBypassOptimizer(src);
 
   if (fill) {
     return (
@@ -47,7 +48,7 @@ export function ProductImage({
         fill
         priority={priority}
         sizes={sizes}
-        unoptimized={local}
+        unoptimized={unoptimized}
         className={className}
       />
     );
@@ -61,7 +62,7 @@ export function ProductImage({
       height={height}
       priority={priority}
       sizes={sizes}
-      unoptimized={local}
+      unoptimized={unoptimized}
       className={className}
     />
   );

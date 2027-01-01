@@ -7,6 +7,7 @@ export interface WorkerPublicProduct {
   slug: string;
   stock: number;
   animation_key: string;
+  image_url?: string | null;
   updated_at?: string;
 }
 
@@ -90,7 +91,7 @@ export function mergeWorkerProducts(
       price: meta?.price ?? 0,
       compare_price: meta?.compare_price ?? null,
       stock: remote.stock,
-      image_url: meta?.image_url ?? "",
+      image_url: remote.image_url?.trim() ? remote.image_url.trim() : (meta?.image_url ?? ""),
       is_active: true,
       is_bestseller: meta?.is_bestseller ?? false,
       is_featured: meta?.is_featured ?? false,

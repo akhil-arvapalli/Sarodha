@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   ArrowLeft,
+  Camera,
   Eye,
   EyeOff,
   History,
+  ImageOff,
   Loader2,
   Lock,
   LogOut,
@@ -19,6 +21,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Sparkles,
+  X,
 } from "lucide-react";
 import {
   InventoryApiError,
@@ -35,6 +38,8 @@ import {
   type MovementReason,
 } from "@/lib/inventory-api";
 import { ANIMATION_KEY_PRESETS, flowerFromKey } from "@/lib/flower-kind";
+import { PREVIEW_PRODUCTS } from "@/lib/preview-catalogue";
+import { compressImageFile } from "@/lib/image-upload";
 
 type Tab = "stock" | "form" | "log";
 type LogFilter = "all" | "online_order" | "store_sale" | "restock";
@@ -74,6 +79,23 @@ function formatTimestamp(isoOrSqlite: string): string {
   });
 }
 
+const EXISTING_PHOTO_OPTIONS = PREVIEW_PRODUCTS.map((p) => ({
+  url: p.image_url,
+  label: p.name,
+  sku: p.sku,
+  slug: p.slug,
+}));
+
+function resolveCardThumbnail(product: InventoryProduct): string {
+  if (product.image_url?.trim()) return product.image_url.trim();
+  const match = EXISTING_PHOTO_OPTIONS.find(
+    (opt) =>
+      (opt.slug && opt.slug.toLowerCase() === product.slug.toLowerCase()) ||
+      (opt.sku && opt.sku.toUpperCase() === product.sku.toUpperCase()),
+  );
+  return match?.url ?? "";
+}
+
 export function InventoryConsole() {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<InventoryUser | null>(null);
@@ -108,6 +130,9 @@ export function InventoryConsole() {
   const [slugTouched, setSlugTouched] = useState(false);
   const [formStock, setFormStock] = useState("0");
   const [formAnimKey, setFormAnimKey] = useState("rose-red");
+  const [formImageUrl, setFormImageUrl] = useState("");
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const [photoNote, setPhotoNote] = useState<string | null>(null);
   const [formActive, setFormActive] = useState(true);
   const [savingForm, setSavingForm] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -256,6 +281,8 @@ export function InventoryConsole() {
     setSlugTouched(false);
     setFormStock("0");
     setFormAnimKey("rose-red");
+    setFormImageUrl("");
+    setPhotoNote(null);
     setFormActive(true);
     setFormError(null);
     setTab("form");
@@ -269,9 +296,28 @@ export function InventoryConsole() {
     setSlugTouched(true);
     setFormStock(String(product.stock));
     setFormAnimKey(product.animation_key);
+    setFormImageUrl(product.image_url ?? "");
+    setPhotoNote(null);
     setFormActive(product.is_active === 1);
     setFormError(null);
     setTab("form");
+  };
+
+  const handlePhotoUpload = async (file: File | undefined) => {
+    if (!file) return;
+    setFormError(null);
+    setPhotoNote(null);
+    setPhotoBusy(true);
+    try {
+      const compressed = await compressImageFile(file);
+      setFormImageUrl(compressed.dataUrl);
+      const format = compressed.mimeType === "image/webp" ? "WebP" : "JPEG";
+      setPhotoNote(`Compressed to ~${compressed.sizeKb} KB (${format})`);
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : "Could not process photo.");
+    } finally {
+      setPhotoBusy(false);
+    }
   };
 
   const handleSaveProduct = async (e: FormEvent) => {
@@ -284,6 +330,7 @@ export function InventoryConsole() {
       sku: formSku.trim().toUpperCase(),
       slug: (formSlug.trim() || slugifyName(formName)).toLowerCase(),
       animation_key: formAnimKey.trim().toLowerCase(),
+      image_url: formImageUrl.trim() ? formImageUrl.trim() : null,
       is_active: (formActive ? 1 : 0) as 0 | 1,
     };
 
@@ -678,6 +725,7 @@ export function InventoryConsole() {
                   const out = product.stock === 0;
                   const low = !out && product.stock <= 5;
                   const flower = flowerFromKey(product.animation_key);
+                  const thumb = resolveCardThumbnail(product);
 
                   return (
                     <article
@@ -689,42 +737,63 @@ export function InventoryConsole() {
                         active ? "bg-jasmine" : "bg-surface-2/80 opacity-85"
                       }`}
                     >
-                      <div>
-                        <div className="flex items-start justify-between gap-2">
-                          <span className="rounded-full bg-surface-2 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-ink-2">
-                            {product.sku}
-                          </span>
-                          <div className="flex flex-wrap justify-end gap-1">
-                            {!active && (
-                              <span className="rounded-full border border-ink/30 bg-surface px-2.5 py-0.5 text-[11px] font-bold text-ink-2">
-                                Hidden
-                              </span>
-                            )}
-                            {active && out && (
-                              <span className="rounded-full bg-ink px-2.5 py-0.5 text-[11px] font-bold text-jasmine">
-                                Out
-                              </span>
-                            )}
-                            {active && low && (
-                              <span className="rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold text-white">
-                                Low
-                              </span>
-                            )}
-                          </div>
+                      <div className="flex items-start gap-3">
+                        <div className="relative h-[74px] w-[62px] shrink-0 overflow-hidden rounded-2xl border-[1.5px] border-ink bg-surface-2">
+                          {thumb ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={thumb}
+                              alt={product.name}
+                              loading="lazy"
+                              className={`h-full w-full object-cover ${out ? "opacity-60 grayscale" : ""}`}
+                            />
+                          ) : (
+                            <span
+                              className="flex h-full w-full items-center justify-center text-ink-3"
+                              aria-hidden
+                            >
+                              <ImageOff className="h-5 w-5" />
+                            </span>
+                          )}
                         </div>
 
-                        <h2 className="font-product mt-2.5 text-[1.45rem] font-semibold leading-tight text-ink">
-                          {product.name}
-                        </h2>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-start justify-between gap-2">
+                            <span className="rounded-full bg-surface-2 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-ink-2">
+                              {product.sku}
+                            </span>
+                            <div className="flex flex-wrap justify-end gap-1">
+                              {!active && (
+                                <span className="rounded-full border border-ink/30 bg-surface px-2.5 py-0.5 text-[11px] font-bold text-ink-2">
+                                  Hidden
+                                </span>
+                              )}
+                              {active && out && (
+                                <span className="rounded-full bg-ink px-2.5 py-0.5 text-[11px] font-bold text-jasmine">
+                                  Out
+                                </span>
+                              )}
+                              {active && low && (
+                                <span className="rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold text-white">
+                                  Low
+                                </span>
+                              )}
+                            </div>
+                          </div>
 
-                        <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface px-2.5 py-1 text-[12px] font-semibold text-ink-2">
-                          <span
-                            aria-hidden
-                            className="h-3 w-3 rounded-full border border-ink/50"
-                            style={{ backgroundColor: flower?.color ?? "#c2185f" }}
-                          />
-                          <Sparkles className="h-3 w-3 text-accent" aria-hidden />
-                          <span>{product.animation_key}</span>
+                          <h2 className="font-product mt-1.5 text-[1.35rem] font-semibold leading-tight text-ink">
+                            {product.name}
+                          </h2>
+
+                          <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface px-2.5 py-0.5 text-[11px] font-semibold text-ink-2">
+                            <span
+                              aria-hidden
+                              className="h-2.5 w-2.5 rounded-full border border-ink/50"
+                              style={{ backgroundColor: flower?.color ?? "#c2185f" }}
+                            />
+                            <Sparkles className="h-3 w-3 text-accent" aria-hidden />
+                            <span>{product.animation_key}</span>
+                          </div>
                         </div>
                       </div>
 
@@ -928,6 +997,129 @@ export function InventoryConsole() {
                   placeholder="rose-red"
                   className="min-h-[46px] w-full rounded-2xl border-[1.5px] border-ink bg-surface px-4 text-[15px] text-ink outline-none focus:border-accent"
                 />
+              </div>
+
+              {/* Bouquet photo picker & mobile upload */}
+              <div className="space-y-3 rounded-3xl border-[1.5px] border-ink bg-surface p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <span className="block text-[14px] font-bold text-ink">Bouquet photo</span>
+                    <span className="block text-[12px] text-ink-3">
+                      Pick a studio photo or upload straight from your phone.
+                    </span>
+                  </div>
+                  {formImageUrl && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFormImageUrl("");
+                        setPhotoNote(null);
+                      }}
+                      className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line-strong bg-jasmine px-3 text-[12px] font-bold text-ink-2 hover:border-ink"
+                    >
+                      <X className="h-3.5 w-3.5" aria-hidden />
+                      Clear
+                    </button>
+                  )}
+                </div>
+
+                {/* Live preview + upload button */}
+                <div className="flex items-center gap-3.5">
+                  <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-2xl border-[1.5px] border-ink bg-surface-2">
+                    {formImageUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={formImageUrl}
+                        alt="Bouquet preview"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <span className="flex h-full w-full flex-col items-center justify-center gap-1 px-1 text-center text-[10px] font-bold text-ink-3">
+                        <ImageOff className="h-5 w-5" aria-hidden />
+                        Plate
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <label className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full border-[1.5px] border-ink bg-marigold px-4 text-[14px] font-bold text-ink shadow-[0_3px_0_0_var(--color-ink)] active:translate-y-0.5 active:shadow-none">
+                      {photoBusy ? (
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                      ) : (
+                        <Camera className="h-4 w-4" aria-hidden />
+                      )}
+                      <span>{photoBusy ? "Compressing…" : "Upload or take photo"}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        disabled={photoBusy}
+                        className="sr-only"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          e.target.value = "";
+                          void handlePhotoUpload(file);
+                        }}
+                      />
+                    </label>
+                    <p className="text-[12px] text-ink-3">
+                      {photoNote ?? "Auto-resized to max 720px (WebP/JPEG, under 250 KB)."}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Existing preview photos */}
+                <div>
+                  <span className="mb-2 block text-[12px] font-bold uppercase tracking-wider text-ink-3">
+                    Or choose an existing photo
+                  </span>
+                  <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFormImageUrl("");
+                        setPhotoNote(null);
+                      }}
+                      aria-pressed={!formImageUrl}
+                      className={`flex aspect-[4/5] flex-col items-center justify-center gap-1 rounded-2xl border-[1.5px] bg-surface-2 px-1 text-center text-[11px] font-bold text-ink-2 transition-transform ${
+                        !formImageUrl
+                          ? "border-accent ring-2 ring-accent"
+                          : "border-line-strong hover:border-ink"
+                      }`}
+                    >
+                      <ImageOff className="h-4 w-4" aria-hidden />
+                      None
+                    </button>
+                    {EXISTING_PHOTO_OPTIONS.map((opt) => {
+                      const selected = formImageUrl === opt.url;
+                      return (
+                        <button
+                          key={opt.url}
+                          type="button"
+                          onClick={() => {
+                            setFormImageUrl(opt.url);
+                            setPhotoNote(null);
+                          }}
+                          aria-pressed={selected}
+                          aria-label={`Use photo for ${opt.label}`}
+                          title={opt.label}
+                          className={`relative aspect-[4/5] overflow-hidden rounded-2xl border-[1.5px] bg-surface-2 transition-transform ${
+                            selected
+                              ? "border-accent ring-2 ring-accent"
+                              : "border-line-strong hover:border-ink"
+                          }`}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={opt.url}
+                            alt={opt.label}
+                            loading="lazy"
+                            className="h-full w-full object-cover"
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
 
               <label className="flex min-h-[52px] cursor-pointer items-center justify-between gap-3 rounded-2xl border-[1.5px] border-ink bg-surface px-4">
