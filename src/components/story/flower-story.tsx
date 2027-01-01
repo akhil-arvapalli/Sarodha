@@ -11,6 +11,7 @@ import { scrollToY } from "@/components/smooth-scroll";
 import { Magnet } from "@/components/interactive/Magnet";
 import { SarodhaMark } from "@/components/brand/mark";
 import { storyBloom } from "@/lib/story-bloom";
+import { storyRailBridge } from "@/lib/story-rail";
 import { pluck } from "@/lib/veena";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -117,6 +118,15 @@ export function FlowerStory({ children, skipHref }: { children: ReactNode; skipH
 
         clock.textContent = clockAt(t);
         const active = master < INTRO * 0.72 ? -1 : CHAPTERS.findIndex((c) => t < c.to || c.to === 100);
+        el.dataset.beat = active >= 0 ? chapters[active].rail.toLowerCase() : "intro";
+        el.style.setProperty("--story-progress", String(Math.min(1, Math.max(0, t / 100))));
+        storyRailBridge.update({
+          hasStory: true,
+          storyProgress: Math.min(1, Math.max(0, t / 100)),
+          chapterIndex: active,
+          startY: trigger.current?.start ?? 0,
+          endY: trigger.current?.end ?? 0,
+        });
         if (active !== last) {
           // a string is plucked each time the story moves on (if sound is on)
           if (last !== -2 && active >= 0) pluck(active + (active > last ? 0 : 5), 0.6);
@@ -194,10 +204,17 @@ export function FlowerStory({ children, skipHref }: { children: ReactNode; skipH
       });
 
       const onResize = () => apply(tl.time());
+      storyRailBridge.registerJump((index) => {
+        const st = trigger.current;
+        if (!st || !CHAPTERS[index]) return;
+        const targetT = INTRO + CHAPTERS[index].from + (index === 0 ? 3 : 4);
+        scrollToY(st.start + ((st.end - st.start) * targetT) / (100 + INTRO));
+      });
       window.addEventListener("resize", onResize);
       return () => {
         window.removeEventListener("resize", onResize);
         storyBloom.set(0);
+        storyRailBridge.reset();
       };
     },
     { scope: root },

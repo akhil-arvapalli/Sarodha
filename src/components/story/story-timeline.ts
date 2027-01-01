@@ -118,6 +118,7 @@ export function buildStory(
     .to(armR, { rotation: 14, ...sr, duration: 1, yoyo: true, repeat: 1, ease: "sine.inOut" }, 42.8)
     .to(wrap("bow"), { scale: 1, duration: 1.6, ease: "back.out(3)" }, 45.4)
     .to(q(".st-spark"), { scale: 1, rotation: 90, duration: 1.4, stagger: 0.25, ease: "back.out(2)" }, 46)
+    .to(bqIn, { scale: 1.08, duration: 0.9, yoyo: true, repeat: 1, ease: "power2.out" }, 45.6)
     .to(bq, { y: 506, duration: 1.6, ease: "power2.out" }, 46.2)
     .to(q(".st-spark"), { scale: 0, duration: 1, stagger: 0.15 }, 48.6);
 
@@ -162,7 +163,10 @@ export function buildStory(
       },
     },
     56.5,
-  ).to(scooter, { y: ROAD_Y - 5, duration: 0.9, yoyo: true, repeat: 27, ease: "sine.inOut" }, 57.5);
+  )
+    .to(scooter, { rotation: -1.8, svgOrigin: "0 -40", duration: 3, ease: "power2.out" }, 56.8)
+    .to(scooter, { rotation: 0, svgOrigin: "0 -40", duration: 3.5, ease: "power2.inOut" }, 80.5)
+    .to(scooter, { y: ROAD_Y - 5, duration: 0.9, yoyo: true, repeat: 27, ease: "sine.inOut" }, 57.5);
 
   // ---------- the door ----------
   const customer = one("#st-customer");
@@ -193,6 +197,7 @@ export function buildStory(
     .to(bqIn, { rotation: -14, scale: 0.9, duration: 4.4, ease: "sine.inOut" }, 88.6)
     .set(bq, { autoAlpha: 0 }, 93)
     .set(one("#st-bq-customer"), { autoAlpha: 1 }, 93)
+    .to(one("#st-bq-customer"), { scale: 1.12, transformOrigin: "50% 60%", duration: 1.2, yoyo: true, repeat: 1, ease: "power2.out" }, 93.2)
     .to(cuArm, { rotation: 52, ...cs, duration: 1, ease: "back.out(2)" }, 93)
     .to(one("#st-customer-body"), { y: -16, duration: 0.7, yoyo: true, repeat: 1, ease: "power2.out" }, 93)
     .to(one("#st-rider-arm"), { rotation: -84, svgOrigin: "-22 -222", duration: 0.7, yoyo: true, repeat: 5, ease: "sine.inOut" }, 93);

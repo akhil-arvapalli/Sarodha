@@ -6,7 +6,8 @@ import { CutoffClock } from "@/components/home/cutoff-clock";
 import { Occasions } from "@/components/home/occasions";
 import { VeenaStrings } from "@/components/home/veena-strings";
 import { getProducts } from "@/lib/data";
-import { withPreviewProducts } from "@/lib/preview-catalogue";
+import { fetchWorkerProducts, mergeWorkerProducts } from "@/lib/inventory-catalogue";
+import { PREVIEW_PRODUCTS, withPreviewProducts } from "@/lib/preview-catalogue";
 import { FREE_DELIVERY_ABOVE } from "@/lib/format";
 import { SplitText } from "@/components/interactive/SplitText";
 import { CountUp } from "@/components/interactive/CountUp";
@@ -16,7 +17,14 @@ import { REVIEWS, SITE } from "@/lib/site-config";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const products = withPreviewProducts(await getProducts());
+  const [workerProducts, rawProducts] = await Promise.all([
+    fetchWorkerProducts(),
+    getProducts(),
+  ]);
+  const products =
+    workerProducts.length > 0
+      ? mergeWorkerProducts(workerProducts, [...rawProducts, ...PREVIEW_PRODUCTS])
+      : withPreviewProducts(rawProducts);
   const featured = products.filter((p) => p.is_featured);
   const list = featured.length >= 4 ? [...featured, ...products.filter((p) => !p.is_featured)] : products;
 
@@ -124,7 +132,7 @@ export default async function HomePage() {
       )}
 
       {/* ---------------- events ---------------- */}
-      <section className="bg-ink text-jasmine">
+      <section id="events" className="scroll-mt-24 bg-ink text-jasmine">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-6">
             <SplitText

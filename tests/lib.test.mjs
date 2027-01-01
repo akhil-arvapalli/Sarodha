@@ -239,3 +239,27 @@ test("story bloom is clamped to 0..1 and only reports real changes", () => {
     assert.equal(overridden[1].image_url, "/preview/roses-bundle.jpg");
   });
 }
+
+// ---------------- story rail bridge ----------------
+{
+  const { storyRailBridge } = await import("../src/lib/story-rail.ts");
+
+  test("storyRailBridge publishes chapter updates and forwards jumps", () => {
+    const seen = [];
+    const stop = storyRailBridge.subscribe((s) => seen.push(s.chapterIndex));
+    storyRailBridge.update({ hasStory: true, chapterIndex: 2, storyProgress: 0.62 });
+
+    let jumped = -1;
+    storyRailBridge.registerJump((idx) => {
+      jumped = idx;
+    });
+    assert.equal(storyRailBridge.jumpToChapter(1), true);
+    assert.equal(jumped, 1);
+
+    stop();
+    storyRailBridge.reset();
+    assert.equal(storyRailBridge.get().hasStory, false);
+    assert.equal(storyRailBridge.jumpToChapter(0), false);
+    assert.deepEqual(seen, [-1, 2]);
+  });
+}
