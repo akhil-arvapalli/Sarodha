@@ -63,10 +63,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/icon?v=2', type: 'image/svg+xml' },
+      { url: '/icon.svg?v=3', type: 'image/svg+xml' },
+      { url: '/favicon.svg?v=3', type: 'image/svg+xml' },
     ],
+    shortcut: ['/favicon.svg?v=3'],
     apple: [
-      { url: '/apple-icon?v=2', type: 'image/svg+xml' },
+      { url: '/favicon.svg?v=3', type: 'image/svg+xml' },
     ],
   },
   manifest: '/site.webmanifest',
